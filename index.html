@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spino – Dinofix</title>
+<meta name="description" content="Nimm Spino aus der Dinofix-Station mit nach Hause – in 3D und in deinem Zimmer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root {
+    --sky-top: #2b2a5c; --sky-bottom: #f6b98b; --card: #fffaf3; --ink: #2d2745;
+    --muted: #6b6488; --mint: #8fd9c0; --mint-dark: #2f8f74; --pink: #f4a7c1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Fredoka', system-ui, sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, var(--sky-top) 0%, #6a4f8c 45%, var(--sky-bottom) 100%);
+    min-height: 100vh;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { text-align: center; color: #fff; padding: 8px 0 16px; }
+  header p { margin: 0; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  header h1 { margin: 4px 0 0; font-size: 40px; font-weight: 600; line-height: 1.1; }
+  .viewer {
+    background: radial-gradient(circle at 50% 60%, #ffffff 0%, #e9f6f1 60%, #d7efe6 100%);
+    border-radius: 28px; overflow: hidden; box-shadow: 0 12px 40px rgba(20, 10, 50, .35);
+  }
+  model-viewer { width: 100%; height: 420px; --poster-color: transparent; }
+  .ar-btn {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    background: var(--mint-dark); color: #fff; border: 0; border-radius: 999px;
+    padding: 14px 22px; font: 600 18px 'Fredoka', sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.2);
+    white-space: nowrap; cursor: pointer;
+  }
+  .hint { text-align: center; color: var(--muted); font-size: 15px; margin: 10px 12px 14px; }
+  .card { background: var(--card); border-radius: 24px; padding: 20px 20px 8px; margin-top: 18px; box-shadow: 0 8px 24px rgba(20,10,50,.2); }
+  .card h2 { margin: 0 0 10px; font-size: 24px; font-weight: 600; }
+  .facts { list-style: none; padding: 0; margin: 0; }
+  .facts li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #f0e6d8; font-size: 17px; line-height: 1.4; }
+  .facts li:first-child { border-top: 0; }
+  .dot { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-weight: 600; color: var(--mint-dark); }
+  .story { font-size: 17px; line-height: 1.5; margin: 0 0 12px; }
+  footer { color: rgba(255,255,255,.9); font-size: 12.5px; line-height: 1.5; margin-top: 22px; text-align: center; }
+  footer a { color: #fff; }
+  @media (max-width: 400px) { header h1 { font-size: 32px; } model-viewer { height: 360px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Dinofix · Dino-Rettung auf der Wolke</p>
+    <h1>Hallo, ich bin Spino!</h1>
+  </header>
+
+  <section class="viewer">
+    <model-viewer src="spino.glb" alt="Spino, ein kleiner grüner Cartoon-Spinosaurus"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg"
+      camera-orbit="35deg 75deg auto" shadow-intensity="1" exposure="1"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+      <button slot="ar-button" class="ar-btn">In meinem Zimmer ansehen</button>
+    </model-viewer>
+    <p class="hint">Mit dem Finger drehen, mit zwei Fingern zoomen.<br>Auf dem Handy erscheint unten der Knopf für dein Zimmer.</p>
+  </section>
+
+  <section class="card">
+    <h2>Danke fürs Retten!</h2>
+    <p class="story">Spino war eingefroren und in Stücke zerbrochen. Mit dem Föhn hast du das Eis geschmolzen und ihn wieder zusammengebaut. Jetzt kann er mit dir nach Hause kommen.</p>
+  </section>
+
+  <section class="card">
+    <h2>Echte Spinosaurier</h2>
+    <ul class="facts">
+      <li><span class="dot">1</span><span>Spinosaurier lebten vor etwa 95 Millionen Jahren, im heutigen Nordafrika.</span></li>
+      <li><span class="dot">2</span><span>Sie gehörten zu den größten Raubsauriern überhaupt – viel länger als ein Bus.</span></li>
+      <li><span class="dot">3</span><span>Auf dem Rücken trugen sie ein großes Segel.</span></li>
+      <li><span class="dot">4</span><span>Am liebsten fraßen sie Fische und waren oft am und im Wasser.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    3D-Modell „Cute Spino“ von <a href="https://sketchfab.com/3d-models/cute-spino-701f055847224f7c928787733254ae2c">Obambulatesart</a>,
+    Lizenz <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    Originales Charakterdesign: Ida (@floofyfluff).
+    Für Dinofix angepasst (aus Einzelteilen zusammengesetzt).<br>
+    Dinofix · Media Design 2 · HAW Hamburg
+  </footer>
+</main>
+</body>
+</html>
