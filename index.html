@@ -42,6 +42,10 @@
   .facts li:first-child { border-top: 0; }
   .dot { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-weight: 600; color: var(--mint-dark); }
   .story { font-size: 17px; line-height: 1.5; margin: 0 0 12px; }
+  .cluebox { position: relative; background: #fff4c7; border: 3px dashed #e0a92e; border-radius: 24px; padding: 20px 20px 18px; margin-top: 18px; box-shadow: 0 8px 24px rgba(20,10,50,.2); }
+  .cluebox .label { display: inline-flex; align-items: center; gap: 8px; background: #2d2745; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .cluebox .say { font-size: 17px; line-height: 1.45; margin: 12px 0 8px; }
+  .cluebox .clue { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 0; color: #2d2745; }
   footer { color: rgba(255,255,255,.9); font-size: 12.5px; line-height: 1.5; margin-top: 22px; text-align: center; }
   footer a { color: #fff; }
   @media (max-width: 400px) { header h1 { font-size: 32px; } model-viewer { height: 360px; } }
@@ -50,7 +54,7 @@
 <body>
 <main>
   <header>
-    <p>Dinofix · Dino-Rettung auf der Wolke</p>
+    <p>Dinofix · Dino-Rettung im Dschungel</p>
     <h1>Hallo, ich bin Spino!</h1>
   </header>
 
@@ -64,9 +68,18 @@
     <p class="hint">Mit dem Finger drehen, mit zwei Fingern zoomen.<br>Auf dem Handy erscheint unten der Knopf für dein Zimmer.</p>
   </section>
 
+  <section class="cluebox" aria-labelledby="hint-title">
+    <span class="label" id="hint-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+      Hinweis für die Detektive
+    </span>
+    <p class="say">„Danke, dass du mich gerettet hast! Dafür helfe ich dir bei der Suche nach dem Dieb:“</p>
+    <p class="clue">Die Person hat eine dicke Nase!</p>
+  </section>
+
   <section class="card">
     <h2>Danke fürs Retten!</h2>
-    <p class="story">Spino war eingefroren und in Stücke zerbrochen. Mit dem Föhn hast du das Eis geschmolzen und ihn wieder zusammengebaut. Jetzt kann er mit dir nach Hause kommen.</p>
+    <p class="story">Spino war eingefroren und in Stücke zerbrochen. Im Dschungel hast du mit dem Föhn das Eis geschmolzen und ihn wieder zusammengebaut. Jetzt kann er mit dir nach Hause kommen.</p>
   </section>
 
   <section class="card">
