@@ -48,6 +48,10 @@
   .cluebox .clue { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 0; color: #2d2745; }
   footer { color: rgba(255,255,255,.9); font-size: 12.5px; line-height: 1.5; margin-top: 22px; text-align: center; }
   footer a { color: #fff; }
+  .pick { display: flex; justify-content: center; gap: 10px; margin: 0 0 14px; }
+  .pick button { font: 600 18px 'Fredoka', sans-serif; border: 3px solid transparent; border-radius: 999px; padding: 10px 22px; min-height: 48px; cursor: pointer; background: rgba(255,255,255,.85); color: #2d2745; }
+  .pick button[data-dino="spino"][aria-pressed="true"] { background: #a6e86e; border-color: #2f8f74; }
+  .pick button[data-dino="dina"][aria-pressed="true"] { background: #e7a0b7; border-color: #a8405f; }
   @media (max-width: 400px) { header h1 { font-size: 32px; } model-viewer { height: 360px; } }
 </style>
 </head>
@@ -55,8 +59,13 @@
 <main>
   <header>
     <p>Dinofix · Dino-Rettung im Dschungel</p>
-    <h1>Hallo, ich bin Spino!</h1>
+    <h1 id="hello">Hallo, ich bin Spino!</h1>
   </header>
+
+  <div class="pick" role="group" aria-label="Dino auswählen">
+    <button type="button" data-dino="spino" aria-pressed="true">Spino</button>
+    <button type="button" data-dino="dina" aria-pressed="false">Dina</button>
+  </div>
 
   <section class="viewer">
     <model-viewer src="spino.glb" ios-src="spino.usdz" alt="Spino, ein kleiner grüner Cartoon-Spinosaurus"
@@ -100,5 +109,24 @@
     Dinofix · Media Design 2 · HAW Hamburg
   </footer>
 </main>
+<script>
+  const DINOS = {
+    spino: { src: 'spino.glb', ios: 'spino.usdz', name: 'Spino', alt: 'Spino, ein kleiner grüner Cartoon-Spinosaurus' },
+    dina:  { src: 'dina.glb',  ios: 'dina.usdz',  name: 'Dina',  alt: 'Dina, Spinos rotviolette Freundin' }
+  };
+  const mv = document.querySelector('model-viewer');
+  const hello = document.getElementById('hello');
+  const buttons = document.querySelectorAll('.pick button');
+  function show(key) {
+    const d = DINOS[key];
+    mv.setAttribute('src', d.src);
+    mv.setAttribute('ios-src', d.ios);
+    mv.setAttribute('alt', d.alt);
+    hello.textContent = 'Hallo, ich bin ' + d.name + '!';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dino === key)));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.dino)));
+  if (new URLSearchParams(location.search).get('dino') === 'dina') show('dina');
+</script>
 </body>
 </html>
